@@ -148,7 +148,13 @@ function App() {
         if (!files.photo) newErrors.photo = 'Photo is required';
         break;
       case 2: // Academic
-        if (!files.documents.length) newErrors.documents = 'Please upload at least one document';
+        // Check if at least one educational level has documents
+        const hasAnyDocuments = [0, 1, 2, 3, 4].some(index => 
+          files[`documents_${index}`] && files[`documents_${index}`].length > 0
+        );
+        if (!hasAnyDocuments) {
+          newErrors.documents = 'Please upload documents for at least one educational level';
+        }
         break;
       case 3: // Family
         const familyRequired = ['father_name', 'father_age', 'father_occupation', 'father_mobile', 'father_email', 'mother_name', 'mother_age', 'mother_occupation', 'mother_mobile', 'mother_email', 'contact_address'];
