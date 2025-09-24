@@ -199,10 +199,10 @@ function App() {
     }
   };
 
-  const handleFileUpload = (type, files) => {
+  const handleFileUpload = (type, fileList) => {
     setFiles(prev => ({
       ...prev,
-      [type]: type === 'documents' ? Array.from(files) : files[0]
+      [type]: type.startsWith('documents_') ? Array.from(fileList) : fileList[0]
     }));
   };
 
