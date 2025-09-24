@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import { RadioGroup, RadioGroupItem } from './components/ui/radio-group';
 import { Checkbox } from './components/ui/checkbox';
 import { Badge } from './components/ui/badge';
-import { Upload, FileText, Print, Send, CheckCircle, AlertCircle, User, GraduationCap, Users, Heart, FileCheck } from 'lucide-react';
+import { Upload, FileText, Printer, Send, CheckCircle, AlertCircle, User, GraduationCap, Users, Heart, FileCheck } from 'lucide-react';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
