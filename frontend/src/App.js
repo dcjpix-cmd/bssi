@@ -93,6 +93,7 @@ function App() {
   });
   
   const [photoPreview, setPhotoPreview] = useState(null);
+  const [paymentPreview, setPaymentPreview] = useState(null);
   
   const [qrCode, setQrCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
