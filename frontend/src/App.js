@@ -208,10 +208,21 @@ function App() {
   };
 
   const handleFileUpload = (type, fileList) => {
+    const file = type.startsWith('documents_') ? Array.from(fileList) : fileList[0];
+    
     setFiles(prev => ({
       ...prev,
-      [type]: type.startsWith('documents_') ? Array.from(fileList) : fileList[0]
+      [type]: file
     }));
+    
+    // Create preview for photo uploads
+    if (type === 'photo' && file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setPhotoPreview(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handlePrint = () => {
