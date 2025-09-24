@@ -88,7 +88,7 @@ class FamilyInfo(BaseModel):
     mother_name: str
     mother_age: int
     mother_occupation: str
-    mother_mobile: str
+    mother_mobile: int
     mother_email: EmailStr
     contact_address: str
     spouse_name: Optional[str] = ""
