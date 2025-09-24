@@ -364,7 +364,7 @@ function App() {
 }
 
 // Program Selection Component
-function ProgramSelection({ formData, updateFormData, programs, errors }) {
+function ProgramSelection({ formData, updateFormData, programs, handleFileUpload, errors }) {
   return (
     <div className="space-y-4">
       <div>
