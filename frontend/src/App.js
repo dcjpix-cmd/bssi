@@ -1184,8 +1184,8 @@ function PrintView({ formData }) {
     <div className="max-w-4xl mx-auto p-8 bg-white print-container">
       <div className="text-center mb-8">
         <h1 className="text-2xl font-bold">BAPTIST SEMINARY OF SOUTH INDIA</h1>
-        <p className="text-sm mt-2">P.B. No. 8040, Karantaka Layout, Hebbal, Bangalore - 560 024</p>
-        <p className="text-sm">Phone: +91-80-23630902 | Email: bssibangalore@gmail.com</p>
+        <p className="text-sm mt-2">No. 24/1, Kachamarnahalli Village, Gunjur P.O, Bangalore 560087</p>
+        <p className="text-sm">Phone: +91 99016 66822 | Email: bssibangalore@gmail.com</p>
       </div>
       
       <div className="border-b-2 pb-4 mb-6">
