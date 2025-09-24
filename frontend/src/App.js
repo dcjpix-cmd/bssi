@@ -300,7 +300,7 @@ function App() {
   }
 
   if (showPrint) {
-    return <PrintView formData={formData} />;
+    return <PrintView formData={formData} photoPreview={photoPreview} paymentPreview={paymentPreview} />;
   }
 
   return (
