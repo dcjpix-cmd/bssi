@@ -655,31 +655,6 @@ function AcademicInformation({ formData, updateEducationRecord, files, handleFil
           ))}
         </div>
       </div>
-      
-      <div>
-        <Label>Upload Educational Documents *</Label>
-        <p className="text-sm text-gray-600 mb-2">
-          Please upload certificates, mark sheets, and conduct certificates
-        </p>
-        <Input
-          type="file"
-          multiple
-          accept=".pdf,.jpg,.jpeg,.png"
-          onChange={(e) => handleFileUpload('documents', e.target.files)}
-          data-testid="documents-upload"
-        />
-        {files.documents.length > 0 && (
-          <div className="mt-2">
-            <p className="text-sm text-gray-600">Selected files:</p>
-            {files.documents.map((file, index) => (
-              <Badge key={index} variant="secondary" className="mr-2 mt-1">
-                {file.name}
-              </Badge>
-            ))}
-          </div>
-        )}
-        {errors.documents && <p className="text-red-500 text-sm">{errors.documents}</p>}
-      </div>
     </div>
   );
 }
