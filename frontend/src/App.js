@@ -383,19 +383,6 @@ function ProgramSelection({ formData, setFormData, programs, handleFileUpload, e
         </RadioGroup>
         {errors.program && <p className="text-red-500 text-sm mt-1">{errors.program}</p>}
       </div>
-      
-      <div>
-        <Label htmlFor="photo-upload">Upload Passport Size Photo *</Label>
-        <Input
-          id="photo-upload"
-          type="file"
-          accept="image/*"
-          onChange={(e) => handleFileUpload('photo', e.target.files)}
-          className="mt-1"
-          data-testid="photo-upload"
-        />
-        {errors.photo && <p className="text-red-500 text-sm mt-1">{errors.photo}</p>}
-      </div>
     </div>
   );
 }
