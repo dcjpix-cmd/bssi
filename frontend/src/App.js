@@ -422,23 +422,52 @@ function ProgramSelection({ formData, setFormData, programs, handleFileUpload, e
 }
 
 // Personal Information Component  
-function PersonalInformation({ formData, updateFormData, handleFileUpload, errors }) {
+function PersonalInformation({ formData, updateFormData, handleFileUpload, photoPreview, errors }) {
   const personalInfo = formData.personal_info;
   
   return (
     <div className="space-y-6">
-      {/* Photo Upload */}
-      <div>
-        <Label htmlFor="photo-upload">Upload Passport Size Photo *</Label>
-        <Input
-          id="photo-upload"
-          type="file"
-          accept="image/*"
-          onChange={(e) => handleFileUpload('photo', e.target.files)}
-          className="mt-1"
-          data-testid="photo-upload"
-        />
-        {errors.photo && <p className="text-red-500 text-sm mt-1">{errors.photo}</p>}
+      {/* Photo Upload Section with Preview */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+          <Label htmlFor="photo-upload">Upload Passport Size Photo *</Label>
+          <Input
+            id="photo-upload"
+            type="file"
+            accept="image/*"
+            onChange={(e) => handleFileUpload('photo', e.target.files)}
+            className="mt-1"
+            data-testid="photo-upload"
+          />
+          {errors.photo && <p className="text-red-500 text-sm mt-1">{errors.photo}</p>}
+          <p className="text-sm text-gray-500 mt-1">
+            Please upload a recent passport-size photograph (JPG, PNG - Max 2MB)
+          </p>
+        </div>
+        
+        {/* Photo Preview */}
+        <div className="lg:col-span-1">
+          <Label className="text-sm font-medium">Photo Preview</Label>
+          <div className="mt-2 border-2 border-dashed border-gray-300 rounded-lg p-4 text-center bg-gray-50">
+            {photoPreview ? (
+              <div className="space-y-2">
+                <img 
+                  src={photoPreview} 
+                  alt="Photo Preview" 
+                  className="mx-auto max-w-full max-h-32 object-contain rounded border"
+                />
+                <p className="text-xs text-green-600">✓ Photo uploaded successfully</p>
+              </div>
+            ) : (
+              <div className="py-8">
+                <div className="w-16 h-16 mx-auto bg-gray-200 rounded-full flex items-center justify-center mb-2">
+                  <User className="w-8 h-8 text-gray-400" />
+                </div>
+                <p className="text-sm text-gray-500">Photo will appear here</p>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
