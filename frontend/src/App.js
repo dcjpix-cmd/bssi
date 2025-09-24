@@ -579,6 +579,7 @@ function PersonalInformation({ formData, updateFormData, handleFileUpload, error
           data-testid="guardian-input"
         />
       </div>
+      </div>
     </div>
   );
 }
