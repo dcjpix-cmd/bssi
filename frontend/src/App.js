@@ -315,7 +315,7 @@ function App() {
           </CardHeader>
           <CardContent>
             {currentStep === 0 && <ProgramSelection formData={formData} updateFormData={updateFormData} programs={programs} errors={errors} />}
-            {currentStep === 1 && <PersonalInformation formData={formData} updateFormData={updateFormData} files={files} handleFileUpload={handleFileUpload} errors={errors} />}
+            {currentStep === 1 && <PersonalInformation formData={formData} updateFormData={updateFormData} handleFileUpload={handleFileUpload} errors={errors} />}
             {currentStep === 2 && <AcademicInformation formData={formData} updateEducationRecord={updateEducationRecord} files={files} handleFileUpload={handleFileUpload} errors={errors} />}
             {currentStep === 3 && <FamilyInformation formData={formData} updateFormData={updateFormData} errors={errors} />}
             {currentStep === 4 && <SpiritualInformation formData={formData} updateFormData={updateFormData} errors={errors} />}
