@@ -401,7 +401,7 @@ function ProgramSelection({ formData, updateFormData, programs, errors }) {
 }
 
 // Personal Information Component  
-function PersonalInformation({ formData, updateFormData, errors }) {
+function PersonalInformation({ formData, updateFormData, handleFileUpload, errors }) {
   const personalInfo = formData.personal_info;
   
   return (
