@@ -596,31 +596,59 @@ function AcademicInformation({ formData, updateEducationRecord, files, handleFil
               <CardHeader>
                 <CardTitle className="text-base">{record.program}</CardTitle>
               </CardHeader>
-              <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <Label>Institution Name & Address</Label>
-                  <Textarea
-                    value={record.institution}
-                    onChange={(e) => updateEducationRecord(index, 'institution', e.target.value)}
-                    data-testid={`institution-${index}`}
-                  />
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <Label>Institution Name & Address</Label>
+                    <Textarea
+                      value={record.institution}
+                      onChange={(e) => updateEducationRecord(index, 'institution', e.target.value)}
+                      data-testid={`institution-${index}`}
+                    />
+                  </div>
+                  <div>
+                    <Label>Degree/Diploma Received</Label>
+                    <Input
+                      value={record.degree}
+                      onChange={(e) => updateEducationRecord(index, 'degree', e.target.value)}
+                      data-testid={`degree-${index}`}
+                    />
+                  </div>
+                  <div>
+                    <Label>Year of Graduation</Label>
+                    <Input
+                      type="number"
+                      value={record.year}
+                      onChange={(e) => updateEducationRecord(index, 'year', e.target.value)}
+                      data-testid={`year-${index}`}
+                    />
+                  </div>
                 </div>
+                
+                {/* Individual document upload for each educational level */}
                 <div>
-                  <Label>Degree/Diploma Received</Label>
+                  <Label htmlFor={`documents-${index}`}>
+                    Upload Documents for {record.program} (Certificates & Mark Sheets)
+                  </Label>
                   <Input
-                    value={record.degree}
-                    onChange={(e) => updateEducationRecord(index, 'degree', e.target.value)}
-                    data-testid={`degree-${index}`}
+                    id={`documents-${index}`}
+                    type="file"
+                    multiple
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    onChange={(e) => handleFileUpload(`documents_${index}`, e.target.files)}
+                    data-testid={`documents-upload-${index}`}
+                    className="mt-2"
                   />
-                </div>
-                <div>
-                  <Label>Year of Graduation</Label>
-                  <Input
-                    type="number"
-                    value={record.year}
-                    onChange={(e) => updateEducationRecord(index, 'year', e.target.value)}
-                    data-testid={`year-${index}`}
-                  />
+                  {files[`documents_${index}`] && files[`documents_${index}`].length > 0 && (
+                    <div className="mt-2">
+                      <p className="text-sm text-gray-600">Selected files for {record.program}:</p>
+                      {Array.from(files[`documents_${index}`]).map((file, fileIndex) => (
+                        <Badge key={fileIndex} variant="secondary" className="mr-2 mt-1">
+                          {file.name}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
