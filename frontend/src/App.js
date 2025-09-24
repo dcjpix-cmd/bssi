@@ -392,7 +392,22 @@ function PersonalInformation({ formData, updateFormData, handleFileUpload, error
   const personalInfo = formData.personal_info;
   
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="space-y-6">
+      {/* Photo Upload */}
+      <div>
+        <Label htmlFor="photo-upload">Upload Passport Size Photo *</Label>
+        <Input
+          id="photo-upload"
+          type="file"
+          accept="image/*"
+          onChange={(e) => handleFileUpload('photo', e.target.files)}
+          className="mt-1"
+          data-testid="photo-upload"
+        />
+        {errors.photo && <p className="text-red-500 text-sm mt-1">{errors.photo}</p>}
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <Label htmlFor="full_name">Full Name (Block Letters) *</Label>
         <Input
