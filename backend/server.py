@@ -81,8 +81,8 @@ class AcademicInfo(BaseModel):
 
 class FamilyInfo(BaseModel):
     father_name: str
-   father_occupation: str
-    father_mobile: str
+    father_occupation: str
+    father_mobile: int
     father_email: EmailStr
     mother_name: str
     mother_occupation: str
