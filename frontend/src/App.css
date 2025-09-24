@@ -58,6 +58,23 @@ body {
     grid-template-columns: 1fr 1fr !important;
   }
   
+  .print-container .grid-cols-3 {
+    grid-template-columns: 2fr 1fr !important;
+  }
+  
+  /* Image print styles */
+  .print-container img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid !important;
+  }
+  
+  /* Payment confirmation image */
+  .print-container .payment-receipt {
+    max-width: 200px !important;
+    max-height: 150px !important;
+  }
+  
   body * {
     visibility: hidden;
   }
