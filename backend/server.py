@@ -224,6 +224,7 @@ def create_application_pdf(application: ApplicationForm, photo_data: bytes = Non
     story.append(Paragraph("BAPTIST SEMINARY OF SOUTH INDIA", title_style))
     story.append(Paragraph("No. 24/1, Kachamarnahalli Village, Gunjur P.O, Bangalore 560087", styles['Normal']))
     story.append(Paragraph("Phone: +91 99016 66822, Email: bssibangalore@gmail.com", styles['Normal']))
+    story.append(Paragraph("<b>Application Form</b>", styles['Normal']))
     story.append(Spacer(1, 20))
     
     story.append(Paragraph("STUDENT APPLICATION FORM", heading_style))
