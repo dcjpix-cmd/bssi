@@ -92,6 +92,8 @@ function App() {
     payment_screenshot: null
   });
   
+  const [photoPreview, setPhotoPreview] = useState(null);
+  
   const [qrCode, setQrCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
