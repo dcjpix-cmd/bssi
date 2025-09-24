@@ -371,7 +371,7 @@ function ProgramSelection({ formData, updateFormData, programs, handleFileUpload
         <Label className="text-base font-semibold">Select Program to Apply For *</Label>
         <RadioGroup
           value={formData.program_selected}
-          onValueChange={(value) => updateFormData('program_selected', null, value)}
+          onValueChange={(value) => setFormData(prev => ({ ...prev, program_selected: value }))}
           className="mt-2"
         >
           {programs.map((program) => (
