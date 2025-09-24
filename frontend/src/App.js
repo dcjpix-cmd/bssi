@@ -233,8 +233,13 @@ function App() {
       formDataObj.append('photo', files.photo);
       formDataObj.append('payment_screenshot', files.payment_screenshot);
       
-      files.documents.forEach((doc, index) => {
-        formDataObj.append('documents', doc);
+      // Append individual documents from each educational level
+      [0, 1, 2, 3, 4].forEach(index => {
+        if (files[`documents_${index}`] && files[`documents_${index}`].length > 0) {
+          files[`documents_${index}`].forEach((doc, docIndex) => {
+            formDataObj.append('documents', doc);
+          });
+        }
       });
 
       const response = await axios.post(`${API}/applications/submit`, formDataObj, {
