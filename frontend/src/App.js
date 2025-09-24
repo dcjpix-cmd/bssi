@@ -384,18 +384,23 @@ function ProgramSelection({ formData, setFormData, programs, handleFileUpload, e
     <div className="space-y-4">
       <div>
         <Label className="text-base font-semibold">Select Program to Apply For *</Label>
-        <RadioGroup
-          value={formData.program_selected}
-          onValueChange={(value) => setFormData(prev => ({ ...prev, program_selected: value }))}
-          className="mt-2"
-        >
+        <div className="mt-2 space-y-2">
           {programs.map((program) => (
             <div key={program} className="flex items-center space-x-2">
-              <RadioGroupItem value={program} id={program} data-testid={`program-${program}`} />
-              <Label htmlFor={program}>{program}</Label>
+              <input
+                type="radio"
+                id={program}
+                name="program_selection"
+                value={program}
+                checked={formData.program_selected === program}
+                onChange={(e) => setFormData(prev => ({ ...prev, program_selected: e.target.value }))}
+                className="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                data-testid={`program-${program}`}
+              />
+              <Label htmlFor={program} className="cursor-pointer">{program}</Label>
             </div>
           ))}
-        </RadioGroup>
+        </div>
         {errors.program && <p className="text-red-500 text-sm mt-1">{errors.program}</p>}
       </div>
     </div>
