@@ -216,11 +216,15 @@ function App() {
       [type]: file
     }));
     
-    // Create preview for photo uploads
-    if (type === 'photo' && file) {
+    // Create preview for photo and payment screenshots
+    if ((type === 'photo' || type === 'payment_screenshot') && file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setPhotoPreview(e.target.result);
+        if (type === 'photo') {
+          setPhotoPreview(e.target.result);
+        } else if (type === 'payment_screenshot') {
+          setPaymentPreview(e.target.result);
+        }
       };
       reader.readAsDataURL(file);
     }
