@@ -279,8 +279,8 @@ function App() {
             <h1 className="text-3xl font-bold text-blue-900 mb-2">
               BAPTIST SEMINARY OF SOUTH INDIA
             </h1>
-            <p className="text-gray-600 mb-1">P.B. No. 8040, Karantaka Layout, Hebbal, Bangalore - 560 024</p>
-            <p className="text-gray-600">Phone: +91-80-23630902 | Email: bssibangalore@gmail.com</p>
+            <p className="text-gray-600 mb-1">No. 24/1, Kachamarnahalli Village, Gunjur P.O, Bangalore 560087</p>
+            <p className="text-gray-600">Phone: +91 99016 66822 | Email: bssibangalore@gmail.com</p>
           </div>
         </div>
       </div>
