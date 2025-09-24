@@ -1173,7 +1173,11 @@ function ReviewAndPayment({ formData, files, qrCode, handleFileUpload, errors })
               <strong>Photo:</strong> {files.photo ? '✓ Uploaded' : '✗ Missing'}
             </div>
             <div>
-              <strong>Documents:</strong> {files.documents.length} files uploaded
+              <strong>Documents:</strong> {
+                [0, 1, 2, 3, 4].reduce((total, index) => 
+                  total + (files[`documents_${index}`] ? files[`documents_${index}`].length : 0), 0
+                )
+              } files uploaded across all educational levels
             </div>
             <div>
               <strong>Payment:</strong> {files.payment_screenshot ? '✓ Completed' : '✗ Pending'}
