@@ -84,7 +84,11 @@ function App() {
   
   const [files, setFiles] = useState({
     photo: null,
-    documents: [],
+    documents_0: [], // 10th/Matriculation
+    documents_1: [], // PUC/PDC/+2
+    documents_2: [], // Bachelors/Under-Graduate
+    documents_3: [], // Post-Graduate
+    documents_4: [], // Other
     payment_screenshot: null
   });
   
