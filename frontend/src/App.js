@@ -339,7 +339,7 @@ function App() {
             {currentStep === 6 ? (
               <>
                 <Button onClick={handlePrint} variant="outline" data-testid="print-btn">
-                  <Print className="w-4 h-4 mr-2" />
+                  <Printer className="w-4 h-4 mr-2" />
                   Print Application
                 </Button>
                 <Button 
