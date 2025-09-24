@@ -1367,6 +1367,28 @@ function PrintView({ formData, photoPreview, paymentPreview }) {
             <div><strong>Church Association:</strong> {formData.spiritual_info.church_association}</div>
           </div>
         </div>
+        
+        {/* Payment Confirmation Section */}
+        {paymentPreview && (
+          <div>
+            <h3 className="font-semibold text-lg mb-3 bg-gray-100 p-2">Payment Confirmation</h3>
+            <div className="text-sm space-y-2">
+              <div><strong>Application Fee:</strong> ₹500</div>
+              <div><strong>Payment Status:</strong> Paid</div>
+              <div className="mt-4">
+                <strong>Payment Receipt:</strong>
+                <div className="mt-2 border border-gray-300 p-2 inline-block">
+                  <img 
+                    src={paymentPreview} 
+                    alt="Payment Receipt" 
+                    className="max-w-xs max-h-40 object-contain"
+                  />
+                </div>
+                <p className="text-xs mt-1 text-gray-600">Payment screenshot uploaded by applicant</p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
       
       <div className="mt-8 pt-4 border-t">
