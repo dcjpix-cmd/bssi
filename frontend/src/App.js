@@ -1260,11 +1260,32 @@ function ReviewAndPayment({ formData, files, qrCode, handleFileUpload, errors })
 function PrintView({ formData, photoPreview, paymentPreview }) {
   return (
     <div className="max-w-4xl mx-auto p-8 bg-white print-container">
-      <div className="text-center mb-8">
-        <h1 className="text-2xl font-bold">BAPTIST SEMINARY OF SOUTH INDIA</h1>
-        <p className="text-sm mt-2">No. 24/1, Kachamarnahalli Village, Gunjur P.O, Bangalore 560087</p>
-        <p className="text-sm mb-2">Phone: +91 99016 66822 | Email: bssibangalore@gmail.com</p>
-        <p className="text-base font-bold">Application Form</p>
+      {/* Header with Photo */}
+      <div className="flex justify-between items-start mb-8">
+        <div className="flex-1">
+          <h1 className="text-2xl font-bold">BAPTIST SEMINARY OF SOUTH INDIA</h1>
+          <p className="text-sm mt-2">No. 24/1, Kachamarnahalli Village, Gunjur P.O, Bangalore 560087</p>
+          <p className="text-sm mb-2">Phone: +91 99016 66822 | Email: bssibangalore@gmail.com</p>
+          <p className="text-base font-bold">Application Form</p>
+        </div>
+        
+        {/* Photo on right side - smaller size */}
+        <div className="ml-8 flex-shrink-0">
+          <div className="border-2 border-gray-400 p-2 bg-gray-50 w-24 h-32">
+            {photoPreview ? (
+              <img 
+                src={photoPreview} 
+                alt="Applicant Photo" 
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
+                <span>Photo</span>
+              </div>
+            )}
+          </div>
+          <p className="text-xs mt-1 text-center text-gray-600">Passport Photo</p>
+        </div>
       </div>
       
       <div className="border-b-2 pb-4 mb-6">
@@ -1279,38 +1300,18 @@ function PrintView({ formData, photoPreview, paymentPreview }) {
         
         <div>
           <h3 className="font-semibold text-lg mb-3 bg-gray-100 p-2">Personal Information</h3>
-          <div className="grid grid-cols-3 gap-4">
-            {/* Left side - Personal details */}
-            <div className="col-span-2 text-sm space-y-2">
-              <div><strong>Name:</strong> {formData.personal_info.full_name}</div>
-              <div><strong>Date of Birth:</strong> {formData.personal_info.date_of_birth}</div>
-              <div><strong>Gender:</strong> {formData.personal_info.gender}</div>
-              <div><strong>Place of Birth:</strong> {formData.personal_info.place_of_birth}</div>
-              <div><strong>State:</strong> {formData.personal_info.state}</div>
-              <div><strong>Nationality:</strong> {formData.personal_info.nationality}</div>
-              <div><strong>Aadhar:</strong> {formData.personal_info.aadhar_number}</div>
-              <div><strong>Mobile:</strong> {formData.personal_info.mobile_number}</div>
-              <div><strong>Email:</strong> {formData.personal_info.email}</div>
-              <div><strong>Marital Status:</strong> {formData.personal_info.marital_status}</div>
-            </div>
-            
-            {/* Right side - Photo */}
-            <div className="col-span-1 text-center">
-              <div className="border border-gray-300 p-2 bg-gray-50">
-                {photoPreview ? (
-                  <img 
-                    src={photoPreview} 
-                    alt="Applicant Photo" 
-                    className="max-w-full h-32 object-cover mx-auto border"
-                  />
-                ) : (
-                  <div className="h-32 flex items-center justify-center text-gray-400">
-                    <span>Photo</span>
-                  </div>
-                )}
-                <p className="text-xs mt-1 text-gray-600">Passport Size Photo</p>
-              </div>
-            </div>
+          {/* Single column layout since photo is in header */}
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            <div><strong>Name:</strong> {formData.personal_info.full_name}</div>
+            <div><strong>Date of Birth:</strong> {formData.personal_info.date_of_birth}</div>
+            <div><strong>Gender:</strong> {formData.personal_info.gender}</div>
+            <div><strong>Place of Birth:</strong> {formData.personal_info.place_of_birth}</div>
+            <div><strong>State:</strong> {formData.personal_info.state}</div>
+            <div><strong>Nationality:</strong> {formData.personal_info.nationality}</div>
+            <div><strong>Aadhar:</strong> {formData.personal_info.aadhar_number}</div>
+            <div><strong>Mobile:</strong> {formData.personal_info.mobile_number}</div>
+            <div className="col-span-2"><strong>Email:</strong> {formData.personal_info.email}</div>
+            <div><strong>Marital Status:</strong> {formData.personal_info.marital_status}</div>
           </div>
           
           <div className="mt-4 text-sm space-y-1">
