@@ -62,6 +62,40 @@ body {
     grid-template-columns: 2fr 1fr !important;
   }
   
+  /* Header photo positioning */
+  .print-container .flex {
+    display: flex !important;
+  }
+  
+  .print-container .justify-between {
+    justify-content: space-between !important;
+  }
+  
+  .print-container .items-start {
+    align-items: flex-start !important;
+  }
+  
+  .print-container .flex-1 {
+    flex: 1 !important;
+  }
+  
+  .print-container .flex-shrink-0 {
+    flex-shrink: 0 !important;
+  }
+  
+  /* Photo size and positioning */
+  .print-container .w-24 {
+    width: 6rem !important; /* 96px - smaller size */
+  }
+  
+  .print-container .h-32 {
+    height: 8rem !important; /* 128px - proportional height */
+  }
+  
+  .print-container .ml-8 {
+    margin-left: 2rem !important;
+  }
+  
   /* Image print styles */
   .print-container img {
     max-width: 100% !important;
