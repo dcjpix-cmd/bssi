@@ -733,29 +733,37 @@ function AcademicInformation({ formData, updateEducationRecord, files, handleFil
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
-                    <Label>Institution Name & Address</Label>
+                    <Label>Institution Name & Address {index < 3 ? '*' : ''}</Label>
                     <Textarea
                       value={record.institution}
                       onChange={(e) => updateEducationRecord(index, 'institution', e.target.value)}
                       data-testid={`institution-${index}`}
                     />
+                    {errors[`institution_${index}`] && <p className="text-red-500 text-sm">{errors[`institution_${index}`]}</p>}
                   </div>
                   <div>
-                    <Label>Degree/Diploma Received</Label>
+                    <Label>Degree/Diploma Received {index < 3 ? '*' : ''}</Label>
                     <Input
                       value={record.degree}
                       onChange={(e) => updateEducationRecord(index, 'degree', e.target.value)}
                       data-testid={`degree-${index}`}
                     />
+                    {errors[`degree_${index}`] && <p className="text-red-500 text-sm">{errors[`degree_${index}`]}</p>}
                   </div>
                   <div>
-                    <Label>Year of Graduation</Label>
+                    <Label>Year of Graduation {index < 3 ? '*' : ''}</Label>
                     <Input
-                      type="number"
+                      type="text"
+                      maxLength="4"
                       value={record.year}
-                      onChange={(e) => updateEducationRecord(index, 'year', e.target.value)}
+                      onChange={(e) => {
+                        const value = e.target.value.replace(/\D/g, '');
+                        updateEducationRecord(index, 'year', value);
+                      }}
                       data-testid={`year-${index}`}
+                      placeholder="YYYY (1990-2024)"
                     />
+                    {errors[`year_${index}`] && <p className="text-red-500 text-sm">{errors[`year_${index}`]}</p>}
                   </div>
                 </div>
                 
