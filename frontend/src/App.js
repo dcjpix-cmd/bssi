@@ -176,6 +176,31 @@ function App() {
         if (!hasAnyDocuments) {
           newErrors.documents = 'Please upload documents for at least one educational level';
         }
+        
+        // Validate mandatory fields for first 3 educational levels (10th, PUC, Bachelor's)
+        for (let i = 0; i < 3; i++) {
+          const record = formData.academic_info.education_records[i];
+          const levelName = record.program;
+          
+          if (!record.institution.trim()) {
+            newErrors[`institution_${i}`] = `Institution name is required for ${levelName}`;
+          }
+          if (!record.degree.trim()) {
+            newErrors[`degree_${i}`] = `Degree/Diploma is required for ${levelName}`;
+          }
+          if (!record.year.trim()) {
+            newErrors[`year_${i}`] = `Year of graduation is required for ${levelName}`;
+          } else {
+            // Year validation: exactly 4 digits, 1990 to current year
+            const currentYear = new Date().getFullYear();
+            const yearNum = parseInt(record.year);
+            if (!/^\d{4}$/.test(record.year)) {
+              newErrors[`year_${i}`] = `Year must be exactly 4 digits for ${levelName}`;
+            } else if (yearNum < 1990 || yearNum > currentYear) {
+              newErrors[`year_${i}`] = `Year must be between 1990 and ${currentYear} for ${levelName}`;
+            }
+          }
+        }
         break;
       case 3: // Family
         const familyRequired = ['father_name', 'father_age', 'father_occupation', 'father_mobile', 'father_email', 'mother_name', 'mother_age', 'mother_occupation', 'mother_mobile', 'mother_email', 'contact_address'];
