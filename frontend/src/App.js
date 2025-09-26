@@ -152,15 +152,19 @@ function App() {
         if (formData.personal_info.date_of_birth) {
           const birthDate = new Date(formData.personal_info.date_of_birth);
           const today = new Date();
-          const age = today.getFullYear() - birthDate.getFullYear();
+          const ageInYears = today.getFullYear() - birthDate.getFullYear();
           const monthDiff = today.getMonth() - birthDate.getMonth();
+          const dayDiff = today.getDate() - birthDate.getDate();
+          
+          // Adjust age if birthday hasn't occurred this year
+          const actualAge = (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) ? ageInYears - 1 : ageInYears;
           
           if (birthDate > today) {
             newErrors.date_of_birth = 'Date of birth cannot be in the future';
-          } else if (age < 18 || (age === 18 && monthDiff < 0)) {
+          } else if (actualAge < 18) {
             newErrors.date_of_birth = 'Applicant must be at least 18 years old';
-          } else if (age > 65) {
-            newErrors.date_of_birth = 'Please verify the date of birth';
+          } else if (actualAge > 65) {
+            newErrors.date_of_birth = 'Please verify the date of birth (over 65 years)';
           }
         }
         
