@@ -476,7 +476,10 @@ async def submit_application(
         application = ApplicationForm(**app_data)
         
         # Read files
-        photo_data = await photo.read()
+        photo_data = None
+        if photo and photo.filename != 'placeholder.txt':
+            photo_data = await photo.read()
+        
         payment_data = await payment_screenshot.read()
         
         # Store payment screenshot filename
@@ -525,6 +528,8 @@ async def submit_application(
         
     except Exception as e:
         print(f"Submission error: {e}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Submission failed: {str(e)}")
 
 async def send_application_emails(application: ApplicationForm, pdf_data: bytes, pdf_filename: str):
