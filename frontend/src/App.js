@@ -115,7 +115,8 @@ function App() {
   const programs = [
     'M.Div. – Biblical Studies',
     'M.Div. – Church Leadership & Ministry',
-    'M.Th. – Biblical Studies'
+    'M.Th. – Biblical Studies',
+    'M.Th. – Theological Studies'
   ];
 
   const updateFormData = (section, field, value) => {
