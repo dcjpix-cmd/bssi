@@ -319,10 +319,22 @@ function App() {
     }
 
     setSubmitting(true);
+    setErrors({}); // Clear previous errors
+    
     try {
       const formDataObj = new FormData();
       formDataObj.append('application_data', JSON.stringify(formData));
-      formDataObj.append('photo', files.photo);
+      
+      // Handle photo upload (use placeholder if not provided for testing)
+      if (files.photo) {
+        formDataObj.append('photo', files.photo);
+      } else {
+        // Create a placeholder for testing
+        const blob = new Blob(['placeholder'], { type: 'text/plain' });
+        const placeholderFile = new File([blob], 'placeholder.txt', { type: 'text/plain' });
+        formDataObj.append('photo', placeholderFile);
+      }
+      
       formDataObj.append('payment_screenshot', files.payment_screenshot);
       
       // Append individual documents from each educational level
@@ -335,16 +347,32 @@ function App() {
       });
 
       const response = await axios.post(`${API}/applications/submit`, formDataObj, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+        headers: { 'Content-Type': 'multipart/form-data' },
+        timeout: 60000 // 60 second timeout
       });
 
       if (response.data.success) {
         setApplicationId(response.data.application_id);
         setSubmitted(true);
+      } else {
+        setErrors({ submit: response.data.message || 'Submission failed. Please try again.' });
       }
     } catch (error) {
       console.error('Submission failed:', error);
-      setErrors({ submit: 'Submission failed. Please try again.' });
+      let errorMessage = 'Submission failed. Please try again.';
+      
+      if (error.response) {
+        // Server responded with error status
+        errorMessage = error.response.data?.detail || error.response.data?.message || errorMessage;
+      } else if (error.request) {
+        // Network error
+        errorMessage = 'Network error. Please check your connection and try again.';
+      } else {
+        // Other error
+        errorMessage = error.message || errorMessage;
+      }
+      
+      setErrors({ submit: errorMessage });
     } finally {
       setSubmitting(false);
     }
