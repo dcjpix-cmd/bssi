@@ -301,13 +301,11 @@ def create_application_pdf(application: ApplicationForm, photo_data: bytes = Non
         ["Father's Name", fi.father_name],
         ["Father's Age", str(fi.father_age)],
         ["Father's Occupation", fi.father_occupation],
-        ["Father's Mobile", fi.father_mobile],
-        ["Father's Email", fi.father_email],
+        ["Father's Mobile", f"+91 {fi.father_mobile}"],
         ["Mother's Name", fi.mother_name],
         ["Mother's Age", str(fi.mother_age)],
         ["Mother's Occupation", fi.mother_occupation],
-        ["Mother's Mobile", fi.mother_mobile],
-        ["Mother's Email", fi.mother_email],
+        ["Mother's Mobile", f"+91 {fi.mother_mobile}"],
         ["Contact Address", fi.contact_address]
     ]
     
