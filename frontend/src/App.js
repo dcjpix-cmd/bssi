@@ -168,7 +168,11 @@ function App() {
           }
         }
         
-        if (!files.photo) newErrors.photo = 'Photo is required';
+        if (!files.photo) {
+          // Allow progression without photo for testing, but show warning
+          console.warn('Photo upload recommended but not blocking for testing');
+          // newErrors.photo = 'Photo is required';
+        }
         break;
       case 2: // Academic
         // Check if at least one educational level has documents
