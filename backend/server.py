@@ -485,6 +485,9 @@ async def submit_application(
         # Generate PDF
         pdf_data = create_application_pdf(application, photo_data)
         
+        # Create PDF filename (define outside try block)
+        pdf_filename = f"Application_{application.id}_{application.personal_info.full_name.replace(' ', '_')}.pdf"
+        
         # Initialize Google Drive and create folder
         try:
             await drive_service.authenticate()
@@ -492,7 +495,6 @@ async def submit_application(
             folder_id = await drive_service.create_folder(folder_name)
             
             # Upload PDF to Google Drive
-            pdf_filename = f"Application_{application.id}_{application.personal_info.full_name.replace(' ', '_')}.pdf"
             pdf_file_id = await drive_service.upload_file(pdf_data, pdf_filename, "application/pdf")
             application.application_pdf_id = pdf_file_id
             
@@ -506,6 +508,7 @@ async def submit_application(
             
         except Exception as e:
             print(f"Google Drive upload failed: {e}")
+            # Continue with email sending even if Google Drive fails
         
         # Save to database
         app_dict = application.dict()
