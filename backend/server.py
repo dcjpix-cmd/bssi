@@ -81,13 +81,13 @@ class AcademicInfo(BaseModel):
 
 class FamilyInfo(BaseModel):
     father_name: str
+    father_age: int
     father_occupation: str
-    father_mobile: int
-    father_email: EmailStr
+    father_mobile: str
     mother_name: str
+    mother_age: int
     mother_occupation: str
-    mother_mobile: int
-    mother_email: EmailStr
+    mother_mobile: str
     contact_address: str
     spouse_name: Optional[str] = ""
     marriage_date: Optional[str] = ""
