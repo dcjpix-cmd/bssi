@@ -886,9 +886,17 @@ function FamilyInformation({ formData, updateFormData, errors }) {
             <Input
               id="mother_age"
               type="number"
+              min="18"
+              max="99"
               value={familyInfo.mother_age}
-              onChange={(e) => updateFormData('family_info', 'mother_age', e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value.length <= 2) {
+                  updateFormData('family_info', 'mother_age', value);
+                }
+              }}
               data-testid="mother-age-input"
+              placeholder="Enter age (18-99)"
             />
             {errors.mother_age && <p className="text-red-500 text-sm">{errors.mother_age}</p>}
           </div>
@@ -906,25 +914,27 @@ function FamilyInformation({ formData, updateFormData, errors }) {
           
           <div>
             <Label htmlFor="mother_mobile">Mother's Mobile *</Label>
-            <Input
-              id="mother_mobile"
-              value={familyInfo.mother_mobile}
-              onChange={(e) => updateFormData('family_info', 'mother_mobile', e.target.value)}
-              data-testid="mother-mobile-input"
-            />
+            <div className="flex">
+              <span className="inline-flex items-center px-3 text-sm text-gray-900 bg-gray-200 border border-r-0 border-gray-300 rounded-l-md">
+                +91
+              </span>
+              <Input
+                id="mother_mobile"
+                type="tel"
+                maxLength="10"
+                value={familyInfo.mother_mobile}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/\D/g, '');
+                  if (value.length <= 10) {
+                    updateFormData('family_info', 'mother_mobile', value);
+                  }
+                }}
+                className="rounded-l-none"
+                data-testid="mother-mobile-input"
+                placeholder="Enter 10-digit mobile number"
+              />
+            </div>
             {errors.mother_mobile && <p className="text-red-500 text-sm">{errors.mother_mobile}</p>}
-          </div>
-          
-          <div>
-            <Label htmlFor="mother_email">Mother's Email *</Label>
-            <Input
-              id="mother_email"
-              type="email"
-              value={familyInfo.mother_email}
-              onChange={(e) => updateFormData('family_info', 'mother_email', e.target.value)}
-              data-testid="mother-email-input"
-            />
-            {errors.mother_email && <p className="text-red-500 text-sm">{errors.mother_email}</p>}
           </div>
         </div>
         
