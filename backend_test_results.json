@@ -1,0 +1,38 @@
+{
+  "total_tests": 5,
+  "passed_tests": 4,
+  "failed_tests": 1,
+  "success_rate": 80.0,
+  "test_details": [
+    {
+      "test_name": "Health Check",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-09-26T04:51:35.465853"
+    },
+    {
+      "test_name": "Root Endpoint",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-09-26T04:51:35.501030"
+    },
+    {
+      "test_name": "Payment QR Generation",
+      "success": true,
+      "details": "QR generated with amount: \u20b9500",
+      "timestamp": "2025-09-26T04:51:35.551940"
+    },
+    {
+      "test_name": "Application Submission",
+      "success": false,
+      "details": "Status 500: {'detail': \"Submission failed: cannot access local variable 'pdf_filename' where it is not associated with a value\"}",
+      "timestamp": "2025-09-26T04:51:35.610938"
+    },
+    {
+      "test_name": "Invalid Application Rejection",
+      "success": true,
+      "details": "Correctly rejected with status 422",
+      "timestamp": "2025-09-26T04:51:35.651451"
+    }
+  ]
+}
