@@ -203,12 +203,37 @@ function App() {
         }
         break;
       case 3: // Family
-        const familyRequired = ['father_name', 'father_age', 'father_occupation', 'father_mobile', 'father_email', 'mother_name', 'mother_age', 'mother_occupation', 'mother_mobile', 'mother_email', 'contact_address'];
+        const familyRequired = ['father_name', 'father_age', 'father_occupation', 'father_mobile', 'mother_name', 'mother_age', 'mother_occupation', 'mother_mobile', 'contact_address'];
         familyRequired.forEach(field => {
           if (!formData.family_info[field]) {
             newErrors[field] = `${field.replace('_', ' ')} is required`;
           }
         });
+        
+        // Father's age validation (2 digits only)
+        if (formData.family_info.father_age) {
+          const age = parseInt(formData.family_info.father_age);
+          if (!/^\d{1,2}$/.test(formData.family_info.father_age) || age < 18 || age > 99) {
+            newErrors.father_age = 'Father\'s age must be between 18-99';
+          }
+        }
+        
+        // Mother's age validation (2 digits only)
+        if (formData.family_info.mother_age) {
+          const age = parseInt(formData.family_info.mother_age);
+          if (!/^\d{1,2}$/.test(formData.family_info.mother_age) || age < 18 || age > 99) {
+            newErrors.mother_age = 'Mother\'s age must be between 18-99';
+          }
+        }
+        
+        // Mobile number validations (10 digits only)
+        if (formData.family_info.father_mobile && !/^\d{10}$/.test(formData.family_info.father_mobile)) {
+          newErrors.father_mobile = 'Father\'s mobile must be exactly 10 digits';
+        }
+        
+        if (formData.family_info.mother_mobile && !/^\d{10}$/.test(formData.family_info.mother_mobile)) {
+          newErrors.mother_mobile = 'Mother\'s mobile must be exactly 10 digits';
+        }
         break;
       case 4: // Spiritual
         const spiritualRequired = ['church_name_address', 'pastor_name_address', 'pastor_mobile', 'pastor_email', 'church_association'];
