@@ -446,8 +446,7 @@ async def send_email(to_email: str, subject: str, body: str, attachment_data: by
 # Generate QR Code for Payment
 def generate_payment_qr(amount: int = 500) -> str:
     """Generate UPI payment QR code"""
-    # This is a placeholder - user will provide their actual UPI ID
-    upi_id = "seminary@paytm"  # This will be replaced with actual UPI ID
+    upi_id = "paytmqr5j5rrw@ptys"  # Updated UPI ID
     upi_string = f"upi://pay?pa={upi_id}&am={amount}&cu=INR&tn=Seminary Application Fee"
     
     qr = qrcode.QRCode(version=1, box_size=10, border=5)
