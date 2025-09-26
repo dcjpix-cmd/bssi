@@ -1444,11 +1444,11 @@ function PrintView({ formData, photoPreview, paymentPreview }) {
             <div><strong>Father's Name:</strong> {formData.family_info.father_name}</div>
             <div><strong>Father's Age:</strong> {formData.family_info.father_age}</div>
             <div><strong>Father's Occupation:</strong> {formData.family_info.father_occupation}</div>
-            <div><strong>Father's Mobile:</strong> {formData.family_info.father_mobile}</div>
+            <div><strong>Father's Mobile:</strong> +91 {formData.family_info.father_mobile}</div>
             <div><strong>Mother's Name:</strong> {formData.family_info.mother_name}</div>
             <div><strong>Mother's Age:</strong> {formData.family_info.mother_age}</div>
             <div><strong>Mother's Occupation:</strong> {formData.family_info.mother_occupation}</div>
-            <div><strong>Mother's Mobile:</strong> {formData.family_info.mother_mobile}</div>
+            <div><strong>Mother's Mobile:</strong> +91 {formData.family_info.mother_mobile}</div>
           </div>
         </div>
         
